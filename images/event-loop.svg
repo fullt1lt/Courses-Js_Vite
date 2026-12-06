@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Task Queue и Event Loop</title>
+  <desc id="description">Callback таймера проходит из Call Stack в Web APIs, затем в Task Queue и возвращается в Call Stack только после его освобождения.</desc>
+
+  <rect width="1600" height="900" fill="#ffffff" />
+
+  <text x="800" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#1f2937">
+    Task Queue и Event Loop
+  </text>
+  <text x="800" y="103" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" fill="#6b7280">
+    Callback возвращается в Call Stack только после освобождения стека
+  </text>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1f2937" flood-opacity="0.12" />
+    </filter>
+    <marker id="orange-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef6a47" />
+    </marker>
+    <marker id="pink-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c44d70" />
+    </marker>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#70bd25" />
+    </marker>
+  </defs>
+
+  <g font-family="Arial, sans-serif">
+    <!-- Main cards -->
+    <g filter="url(#shadow)">
+      <rect x="55" y="175" width="370" height="570" rx="20" fill="#f8fafc" stroke="#d7dee8" stroke-width="2" />
+      <rect x="545" y="265" width="400" height="400" rx="200" fill="#f6fbf0" stroke="#9acb65" stroke-width="3" />
+      <rect x="1080" y="160" width="455" height="245" rx="20" fill="#fff9f5" stroke="#efb19f" stroke-width="2" />
+      <rect x="1080" y="510" width="455" height="245" rx="20" fill="#fff7fa" stroke="#e4a4b9" stroke-width="2" />
+    </g>
+
+    <!-- Call Stack -->
+    <text x="240" y="225" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Call Stack</text>
+    <text x="240" y="258" text-anchor="middle" font-size="18" fill="#6b7280">выполняет текущий код</text>
+    <path d="M105 305 V685 H375 V305" fill="none" stroke="#aab4c3" stroke-width="5" />
+
+    <rect x="125" y="596" width="230" height="66" rx="9" fill="#f7ead0" stroke="#dbbd86" stroke-width="3" />
+    <text x="240" y="638" text-anchor="middle" font-size="23" font-family="monospace" fill="#6b624b">global</text>
+
+    <rect x="125" y="516" width="230" height="66" rx="9" fill="#e6eefb" stroke="#779dd1" stroke-width="3" />
+    <text x="240" y="558" text-anchor="middle" font-size="23" font-family="monospace" fill="#254b78">main()</text>
+
+    <rect x="125" y="436" width="230" height="66" rx="9" fill="#e9f7d8" stroke="#70bd25" stroke-width="3" />
+    <text x="240" y="478" text-anchor="middle" font-size="21" font-family="monospace" fill="#365314">setTimeout()</text>
+    <text x="240" y="405" text-anchor="middle" font-size="18" fill="#70bd25">выполняется сейчас</text>
+
+    <!-- Event Loop -->
+    <text x="745" y="347" text-anchor="middle" font-size="31" font-weight="700" fill="#365314">Event Loop</text>
+    <path d="M665 438 A92 92 0 1 1 826 500" fill="none" stroke="#70bd25" stroke-width="14" stroke-linecap="round" marker-end="url(#green-arrow)" />
+    <text x="745" y="457" text-anchor="middle" font-size="21" font-weight="700" fill="#374151">1. Стек пуст?</text>
+    <text x="745" y="492" text-anchor="middle" font-size="21" fill="#374151">2. В Queue есть task?</text>
+    <text x="745" y="527" text-anchor="middle" font-size="21" fill="#374151">3. Передать callback</text>
+    <text x="745" y="590" text-anchor="middle" font-size="18" fill="#6b7280">Не прерывает текущий код</text>
+    <text x="745" y="617" text-anchor="middle" font-size="18" fill="#6b7280">Ждёт освобождения Call Stack</text>
+
+    <!-- Web APIs -->
+    <text x="1308" y="210" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Web APIs</text>
+    <text x="1308" y="242" text-anchor="middle" font-size="18" fill="#6b7280">браузер отсчитывает задержку</text>
+    <rect x="1140" y="275" width="335" height="82" rx="12" fill="#fff1eb" stroke="#ef6a47" stroke-width="3" />
+    <text x="1308" y="309" text-anchor="middle" font-size="21" font-family="monospace" fill="#a8432a">timer: 2000 ms</text>
+    <text x="1308" y="338" text-anchor="middle" font-size="17" fill="#6b7280">callback ожидает окончания таймера</text>
+
+    <!-- Task Queue -->
+    <text x="1308" y="560" text-anchor="middle" font-size="28" font-weight="700" fill="#1f2937">Task Queue</text>
+    <text x="1308" y="592" text-anchor="middle" font-size="18" fill="#6b7280">готовые callbacks ждут своей очереди</text>
+    <rect x="1135" y="626" width="200" height="72" rx="10" fill="#fff0f4" stroke="#c44d70" stroke-width="3" />
+    <text x="1235" y="670" text-anchor="middle" font-size="20" font-family="monospace" fill="#9f3157">callback</text>
+    <rect x="1350" y="626" width="60" height="72" rx="10" fill="#ffffff" stroke="#d9a1b4" stroke-width="2" stroke-dasharray="7 6" />
+    <rect x="1425" y="626" width="60" height="72" rx="10" fill="#ffffff" stroke="#d9a1b4" stroke-width="2" stroke-dasharray="7 6" />
+
+    <!-- Flow arrows -->
+    <path d="M365 435 C520 135 880 125 1080 255" fill="none" stroke="#ef6a47" stroke-width="7" marker-end="url(#orange-arrow)" />
+    <circle cx="590" cy="195" r="24" fill="#ef6a47" />
+    <text x="590" y="203" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">1</text>
+    <text x="730" y="175" text-anchor="middle" font-size="18" font-weight="700" fill="#c95536">зарегистрировать таймер</text>
+
+    <line x1="1308" y1="405" x2="1308" y2="510" stroke="#ef6a47" stroke-width="7" marker-end="url(#orange-arrow)" />
+    <circle cx="1355" cy="458" r="24" fill="#ef6a47" />
+    <text x="1355" y="466" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">2</text>
+    <text x="1450" y="449" text-anchor="middle" font-size="17" font-weight="700" fill="#c95536">таймер</text>
+    <text x="1450" y="472" text-anchor="middle" font-size="17" font-weight="700" fill="#c95536">завершён</text>
+
+    <line x1="1080" y1="662" x2="945" y2="600" stroke="#c44d70" stroke-width="7" marker-end="url(#pink-arrow)" />
+    <circle cx="1010" cy="650" r="24" fill="#c44d70" />
+    <text x="1010" y="658" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">3</text>
+
+    <line x1="545" y1="520" x2="425" y2="520" stroke="#70bd25" stroke-width="7" marker-end="url(#green-arrow)" />
+    <circle cx="490" cy="480" r="24" fill="#70bd25" />
+    <text x="490" y="488" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">4</text>
+    <text x="490" y="570" text-anchor="middle" font-size="17" font-weight="700" fill="#518f16">callback</text>
+    <text x="490" y="592" text-anchor="middle" font-size="17" font-weight="700" fill="#518f16">в стек</text>
+
+    <!-- Footer -->
+    <rect x="270" y="805" width="1060" height="58" rx="14" fill="#f4f7fb" stroke="#d7dee8" stroke-width="2" />
+    <text x="800" y="842" text-anchor="middle" font-size="22" fill="#374151">
+      Event Loop не выполняет callback, пока в Call Stack остаётся текущий синхронный код.
+    </text>
+  </g>
+</svg>

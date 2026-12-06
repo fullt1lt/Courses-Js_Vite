@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="850" viewBox="0 0 1600 850" role="img" aria-labelledby="title description">
+  <title id="title">Стек вызовов JavaScript</title>
+  <desc id="description">Пять этапов: запуск файла, вызов first, вызов second, вызов third и удаление функций из стека в обратном порядке.</desc>
+
+  <rect width="1600" height="850" fill="#ffffff" />
+
+  <text x="800" y="64" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#1f2937">
+    Стек вызовов
+  </text>
+  <text x="800" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#6b7280">
+    Последний добавленный вызов завершается первым: LIFO
+  </text>
+
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1f2937" flood-opacity="0.12" />
+    </filter>
+    <marker id="push-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ef6a47" />
+    </marker>
+    <marker id="pop-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#c44d70" />
+    </marker>
+  </defs>
+
+  <!-- Stage cards -->
+  <g font-family="Arial, sans-serif">
+    <g filter="url(#shadow)">
+      <rect x="55" y="155" width="260" height="540" rx="18" fill="#f8fafc" stroke="#d7dee8" stroke-width="2" />
+      <rect x="365" y="155" width="260" height="540" rx="18" fill="#f8fafc" stroke="#d7dee8" stroke-width="2" />
+      <rect x="675" y="155" width="260" height="540" rx="18" fill="#f8fafc" stroke="#d7dee8" stroke-width="2" />
+      <rect x="985" y="155" width="260" height="540" rx="18" fill="#f8fafc" stroke="#d7dee8" stroke-width="2" />
+      <rect x="1295" y="155" width="250" height="540" rx="18" fill="#fff8fa" stroke="#e8c1ce" stroke-width="2" />
+    </g>
+
+    <!-- Stage titles -->
+    <text x="185" y="205" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2937">1. Запуск файла</text>
+    <text x="495" y="205" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2937">2. Вызов first()</text>
+    <text x="805" y="205" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2937">3. Вызов second()</text>
+    <text x="1115" y="205" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2937">4. Вызов third()</text>
+    <text x="1420" y="205" text-anchor="middle" font-size="23" font-weight="700" fill="#1f2937">5. Возврат</text>
+
+    <!-- Stack guides -->
+    <path d="M90 280 V650 H280 V280" fill="none" stroke="#aab4c3" stroke-width="4" />
+    <path d="M400 280 V650 H590 V280" fill="none" stroke="#aab4c3" stroke-width="4" />
+    <path d="M710 280 V650 H900 V280" fill="none" stroke="#aab4c3" stroke-width="4" />
+    <path d="M1020 280 V650 H1210 V280" fill="none" stroke="#aab4c3" stroke-width="4" />
+
+    <!-- Stage 1 -->
+    <rect x="105" y="565" width="160" height="64" rx="8" fill="#e9f7d8" stroke="#70bd25" stroke-width="3" />
+    <text x="185" y="606" text-anchor="middle" font-size="22" font-family="monospace" fill="#365314">global</text>
+    <text x="185" y="262" text-anchor="middle" font-size="18" fill="#70bd25">верх стека</text>
+
+    <!-- Stage 2 -->
+    <rect x="415" y="565" width="160" height="64" rx="8" fill="#f7ead0" stroke="#dbbd86" stroke-width="3" />
+    <text x="495" y="606" text-anchor="middle" font-size="22" font-family="monospace" fill="#6b624b">global</text>
+    <rect x="415" y="489" width="160" height="64" rx="8" fill="#e9f7d8" stroke="#70bd25" stroke-width="3" />
+    <text x="495" y="530" text-anchor="middle" font-size="22" font-family="monospace" fill="#365314">first()</text>
+    <text x="495" y="462" text-anchor="middle" font-size="18" fill="#70bd25">выполняется сейчас</text>
+
+    <!-- Stage 3 -->
+    <rect x="725" y="565" width="160" height="64" rx="8" fill="#f7ead0" stroke="#dbbd86" stroke-width="3" />
+    <text x="805" y="606" text-anchor="middle" font-size="22" font-family="monospace" fill="#6b624b">global</text>
+    <rect x="725" y="489" width="160" height="64" rx="8" fill="#e6eefb" stroke="#779dd1" stroke-width="3" />
+    <text x="805" y="530" text-anchor="middle" font-size="22" font-family="monospace" fill="#254b78">first()</text>
+    <rect x="725" y="413" width="160" height="64" rx="8" fill="#e9f7d8" stroke="#70bd25" stroke-width="3" />
+    <text x="805" y="454" text-anchor="middle" font-size="22" font-family="monospace" fill="#365314">second()</text>
+    <text x="805" y="386" text-anchor="middle" font-size="18" fill="#70bd25">выполняется сейчас</text>
+
+    <!-- Stage 4 -->
+    <rect x="1035" y="565" width="160" height="64" rx="8" fill="#f7ead0" stroke="#dbbd86" stroke-width="3" />
+    <text x="1115" y="606" text-anchor="middle" font-size="22" font-family="monospace" fill="#6b624b">global</text>
+    <rect x="1035" y="489" width="160" height="64" rx="8" fill="#e6eefb" stroke="#779dd1" stroke-width="3" />
+    <text x="1115" y="530" text-anchor="middle" font-size="22" font-family="monospace" fill="#254b78">first()</text>
+    <rect x="1035" y="413" width="160" height="64" rx="8" fill="#e6eefb" stroke="#779dd1" stroke-width="3" />
+    <text x="1115" y="454" text-anchor="middle" font-size="22" font-family="monospace" fill="#254b78">second()</text>
+    <rect x="1035" y="337" width="160" height="64" rx="8" fill="#e9f7d8" stroke="#70bd25" stroke-width="3" />
+    <text x="1115" y="378" text-anchor="middle" font-size="22" font-family="monospace" fill="#365314">third()</text>
+    <text x="1115" y="310" text-anchor="middle" font-size="18" fill="#70bd25">выполняется сейчас</text>
+
+    <!-- Stage 5 -->
+    <text x="1420" y="262" text-anchor="middle" font-size="18" fill="#9f3157">порядок POP</text>
+    <rect x="1340" y="300" width="160" height="58" rx="8" fill="#fff0f4" stroke="#c44d70" stroke-width="2" />
+    <text x="1420" y="337" text-anchor="middle" font-size="21" font-family="monospace" fill="#9f3157">1. third()</text>
+    <rect x="1340" y="374" width="160" height="58" rx="8" fill="#fff0f4" stroke="#c44d70" stroke-width="2" />
+    <text x="1420" y="411" text-anchor="middle" font-size="21" font-family="monospace" fill="#9f3157">2. second()</text>
+    <rect x="1340" y="448" width="160" height="58" rx="8" fill="#fff0f4" stroke="#c44d70" stroke-width="2" />
+    <text x="1420" y="485" text-anchor="middle" font-size="21" font-family="monospace" fill="#9f3157">3. first()</text>
+    <rect x="1340" y="522" width="160" height="58" rx="8" fill="#fff0f4" stroke="#c44d70" stroke-width="2" />
+    <text x="1420" y="559" text-anchor="middle" font-size="21" font-family="monospace" fill="#9f3157">4. global</text>
+    <text x="1420" y="632" text-anchor="middle" font-size="22" font-weight="700" fill="#6b7280">стек пуст</text>
+
+    <!-- Flow arrows -->
+    <line x1="317" y1="425" x2="352" y2="425" stroke="#ef6a47" stroke-width="5" marker-end="url(#push-arrow)" />
+    <line x1="627" y1="425" x2="662" y2="425" stroke="#ef6a47" stroke-width="5" marker-end="url(#push-arrow)" />
+    <line x1="937" y1="425" x2="972" y2="425" stroke="#ef6a47" stroke-width="5" marker-end="url(#push-arrow)" />
+    <line x1="1247" y1="425" x2="1282" y2="425" stroke="#c44d70" stroke-width="5" marker-end="url(#pop-arrow)" />
+
+    <text x="335" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#c95536">PUSH</text>
+    <text x="645" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#c95536">PUSH</text>
+    <text x="955" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#c95536">PUSH</text>
+    <text x="1265" y="399" text-anchor="middle" font-size="15" font-weight="700" fill="#9f3157">POP</text>
+
+    <!-- Footer -->
+    <rect x="310" y="748" width="980" height="60" rx="14" fill="#f4f7fb" stroke="#d7dee8" stroke-width="2" />
+    <text x="800" y="786" text-anchor="middle" font-size="23" fill="#374151">
+      Вызов добавляет frame в стек. return удаляет верхний frame и возвращает выполнение назад.
+    </text>
+  </g>
+</svg>
